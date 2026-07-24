@@ -1,0 +1,267 @@
+{
+  "uuid": "aa5c68ad-ec75-4791-8aa3-4c4a1f82a404",
+  "lastMigration": 33,
+  "name": "Api demo soaint",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "2d82bc4d-1381-48f4-904a-2963243d4472",
+      "type": "http",
+      "documentation": "Login de la app",
+      "method": "post",
+      "endpoint": "soaint/login",
+      "responses": [
+        {
+          "uuid": "293fa62b-875a-4e00-92a0-76fcd7468ea4",
+          "body": "{\"codigo\":200,\r\n  \"data\": {\r\n    \"token\":\"eyJhbGciOiJIUzI1NiIsInN1YiI6InVzdWFyaW8xIiwibmFtZSI6IkRhbmllbCBHYXJjaWEiLCJSb2wiOiJTdXBlcnZpc29yIn0.eyJzdWIiOiJ1c3VhcmlvMSIsIm5hbWUiOiJEYW5pZWwgR2FyY2lhIiwiUm9sIjoiU3VwZXJ2aXNvciJ9.t3RbiPLAM8fXoepTh5MlZ0cE3P5m3wLTLZALeVVaR9M\",\r\n    \"rol\":\"Supervisor\"\r\n}\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Supervisor",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "usuario",
+              "value": "usuario1",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "passwd",
+              "value": "123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "dd6b908c-2d03-4f88-972f-bd11d4b481f4",
+          "body": "{\"codigo\":200,\r\n  \"data\": {\r\n    \"token\":\"eyJhbGciOiJIUzI1NiIsInN1YiI6InVzdWFyaW8xIiwibmFtZSI6IkZlcm5hbmRvIEdhcmNpYSIsIlJvbCI6Ik9wZXJhZG9yIn0.eyJzdWIiOiJ1c3VhcmlvMSIsIm5hbWUiOiJGZXJuYW5kbyBHYXJjaWEiLCJSb2wiOiJPcGVyYWRvciJ9.3_wTfa1WrwGjf8ZPhhXepTNjCcWUe7bYfgqQzcpwNvc\",\r\n    \"rol\":\"Operador\"\r\n}\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Operador",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "usuario",
+              "value": "usuario2",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "passwd",
+              "value": "1234",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "490b0533-a00b-4360-992f-478098621e43",
+          "body": "{\n  \"codigo\":\"401\",\n  \"mensaje\": \"Usuario o contraseña incorrectos\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "6ac32b23-a99b-4228-bbe9-6ce735fabecb",
+      "type": "http",
+      "documentation": "Crea un registro",
+      "method": "post",
+      "endpoint": "soaint/recordcreation",
+      "responses": [
+        {
+          "uuid": "02fa1185-7249-4f2c-8355-6e8467c5851a",
+          "body": "{\n  \"codigo\": 201,\n  \"data\": \"El registro se creo correctamente\"\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "773997e8-4bb3-4763-b656-67deb051a402",
+      "type": "http",
+      "documentation": "Consulta registros",
+      "method": "get",
+      "endpoint": "soaint/getRecords",
+      "responses": [
+        {
+          "uuid": "34bd7ad8-aefb-4a83-848b-c807704e0aba",
+          "body": "{ \"codigo\": 200,\n  \"data\": [{\n            \"id\":1,\n            \"name\": \"Daniel Garcia Castrejon\",\n            \"age\": 33,\n            \"levelOfEducation\": \"Licenciatura\"\n          },\n          {\n            \"id\":2,\n            \"name\": \"Lady Garcia Castrejon\",\n            \"age\": 34,\n            \"levelOfEducation\": \"Bachillerato\"\n          },\n          {\n            \"id\":3,\n            \"name\": \"Eduardo Garcia Castrejon\",\n            \"age\": 32,\n            \"levelOfEducation\": \"Licenciatura\"\n          },\n          {\n            \"id\":4,\n            \"name\": \"Jorge Camacho Díaz\",\n            \"age\": 20,\n            \"levelOfEducation\": \"Secundaria\"\n          }]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "2e0559dc-e0c4-45d7-8c7c-b58a7d276535",
+      "type": "http",
+      "documentation": "Consulta transacciones",
+      "method": "get",
+      "endpoint": "soaint/getTransactions",
+      "responses": [
+        {
+          "uuid": "113319a6-3780-4f1f-ad15-d964bd3fdaa7",
+          "body": "{\n  \"codigo\": 200,\n  \"data\": [{\n              \"date\": \"01/07/2026\",\n              \"status\": \"Aprobada\",\n              \"description\": \"Compra de Juego Xbox\",\n              \"noTransaction\":\"00012345267716523\",\n              \"typeCard\": \"Credito\",\n              \"brandCard\": \"****-****-****-4678\"\n            },\n            {\n              \"date\": \"01/07/2026\",\n              \"status\": \"Rechazada\",\n              \"description\": \"Juego kof\",\n              \"noTransaction\":\"00065473902877\",\n              \"typeCard\": \"Debito\",\n              \"brandCard\": \"****-****-****-5179\"\n            },\n            {\n              \"date\": \"22/07/2026\",\n              \"status\": \"Aprobada\",\n              \"description\": \"Cargador de Nintendo\",\n              \"noTransaction\":\"000776654368737\",\n              \"typeCard\": \"Debito\",\n              \"brandCard\": \"****-****-****-4876\"\n            },\n            {\n              \"date\": \"22/07/2026\",\n              \"status\": \"Devolución\",\n              \"description\": \"Cargador de Nintendo\",\n              \"noTransaction\":\"000776654368737\",\n              \"typeCard\": \"Debito\",\n              \"brandCard\": \"****-****-****-4876\"\n            }\n          ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "2d82bc4d-1381-48f4-904a-2963243d4472"
+    },
+    {
+      "type": "route",
+      "uuid": "6ac32b23-a99b-4228-bbe9-6ce735fabecb"
+    },
+    {
+      "type": "route",
+      "uuid": "773997e8-4bb3-4763-b656-67deb051a402"
+    },
+    {
+      "type": "route",
+      "uuid": "2e0559dc-e0c4-45d7-8c7c-b58a7d276535"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
